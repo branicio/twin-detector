@@ -1,0 +1,25 @@
+twin-detector: Micrographs, Annotation Data and Model Weights License
+=====================================================================
+
+The in-house TEM micrographs (data/images/), the twin annotations and fold
+assignment (data/annotations_inhouse.json, data/folds_inhouse.json), the sample
+images (sample_images/) and the trained model weights (models/t3d-v2-f0.pt to
+models/t3d-v2-f4.pt) are licensed under the Creative Commons Attribution 4.0
+International License (CC-BY-4.0). SPDX-License-Identifier: CC-BY-4.0
+
+You are free to share and adapt this material for any purpose, even
+commercially, provided you give appropriate credit. Required attribution:
+
+  "TEM nanotwin micrographs, annotations and twin-detector model weights,
+   Yazdani et al. (2026), University of Southern California, licensed under
+   CC-BY-4.0."
+
+Full deed:      https://creativecommons.org/licenses/by/4.0/
+Full legalcode: https://creativecommons.org/licenses/by/4.0/legalcode
+
+NOTE: The SOURCE CODE (all .py files) is licensed separately under the MIT
+License; see LICENSE. The micrographs originate from the authors and
+collaborators (University of Southern California, A. M. Hodge group and
+collaborators). Literature-sourced micrographs used in the manuscript benchmark
+are NOT included in this package because their copyright is held by the
+original publishers.

@@ -1,0 +1,39 @@
+{
+  "n": 11,
+  "area_fraction": 0.6319284439086914,
+  "mean_thickness": 131.80172951508155,
+  "median_thickness": 135.7296723869173,
+  "mean_spacing": 115.1393905777104,
+  "orientation": -1.2802061656244252,
+  "thicknesses": [
+    154.65902872256012,
+    123.24757247465693,
+    156.21795744877164,
+    52.79500847701817,
+    208.40742166750658,
+    125.26437508627791,
+    142.50099619865208,
+    108.3325658946684,
+    87.44230925059017,
+    155.22211705827772,
+    135.7296723869173
+  ],
+  "orientation_deg": -73.35041019690561,
+  "file": "sample_images/H24.jpg",
+  "width": 1024,
+  "height": 1024,
+  "n_twins": 11,
+  "mean_confidence": 0.7122216387228533,
+  "px_per_nm": 0.0,
+  "n_models": 5,
+  "config": {
+    "seed_thr": 0.65,
+    "region_thr": 0.5,
+    "boundary_topo": 0.0,
+    "min_area": 800,
+    "oriented": true
+  },
+  "merge": false,
+  "seconds_model": 9.79,
+  "seconds_total": 10.15
+}

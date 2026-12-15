@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TwinDetector</title>
+<meta name="description" content="Graphical interface of the twin-detector tool: measure nanotwinned columns in electron micrographs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect x=%224%22 y=%223%22 width=%2211%22 height=%2234%22 fill=%22%2356B4E9%22/%3E%3Crect x=%2218%22 y=%223%22 width=%228%22 height=%2234%22 fill=%22%23E69F00%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="gui/style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+      <rect x="4" y="3" width="11" height="34" rx="1.5" class="logo-col"/>
+      <rect x="18" y="3" width="8" height="34" rx="1.5" class="logo-col2"/>
+      <g class="logo-twins"><line x1="4" x2="15" y1="9" y2="9"/><line x1="4" x2="15" y1="13" y2="13"/><line x1="4" x2="15" y1="16" y2="16"/><line x1="4" x2="15" y1="21" y2="21"/><line x1="4" x2="15" y1="24" y2="24"/><line x1="4" x2="15" y1="29" y2="29"/><line x1="4" x2="15" y1="33" y2="33"/></g>
+      <line x1="4" x2="26" y1="39" y2="39" class="logo-bar"/>
+    </svg>
+    <div>
+      <h1>TwinDetector</h1>
+      <p class="tagline">Measures nanotwinned columns in TEM, STEM and FIB micrographs</p>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" aria-selected="true" aria-controls="tab-analyze" id="t-analyze">Analyze</button>
+    <button role="tab" aria-selected="false" aria-controls="tab-samples" id="t-samples">Sample results</button>
+    <button role="tab" aria-selected="false" aria-controls="tab-reproduce" id="t-reproduce">Reproduce the paper</button>
+    <button role="tab" aria-selected="false" aria-controls="tab-guide" id="t-guide">Guide</button>
+  </nav>
+  <div class="engine" id="engine" aria-live="polite"><span class="dot"></span><span class="txt">Looking for the analysis engine…</span></div>
+</header>
+
+<div id="offline" class="offline" hidden>
+  <p><strong>The analysis engine is not running.</strong> You can browse the sample results and the guide. To analyze your own micrographs, start the tool with <b>Start-TwinDetector.command</b> (macOS, Linux) or <b>Start-TwinDetector.bat</b> (Windows) in the package folder; this page connects by itself once it is running.</p>
+</div>
+
+<!-- ================================================================ ANALYZE -->
+<main id="tab-analyze" role="tabpanel" aria-labelledby="t-analyze" class="panel analyze">
+  <aside class="controls">
+    <section class="step" aria-labelledby="s1">
+      <h2 id="s1"><span class="num">1</span>Micrograph</h2>
+      <label class="drop" id="drop" tabindex="0">
+        <input type="file" id="file" accept=".jpg,.jpeg,.png,.tif,.tiff,.bmp" multiple>
+        <span class="drop-main">Drop micrographs here or choose files</span>
+        <span class="drop-sub">JPEG, PNG, TIFF or BMP, gray scale or color, any size</span>
+      </label>
+      <div class="samples-pick">
+        <span>Or try a sample:</span>
+        <div id="sample-buttons" class="chips"></div>
+      </div>
+      <ol id="queue" class="queue" aria-label="Images in this session"></ol>
+      <button id="clear-list" class="ghost small clear-list" type="button" hidden>Clear list</button>
+    </section>
+
+    <section class="step" aria-labelledby="s2">
+      <h2 id="s2"><span class="num">2</span>Scale</h2>
+      <div id="scale-empty" class="muted">Add a micrograph first.</div>
+      <div id="scale-box" hidden>
+        <p id="bar-found" class="note" hidden></p>
+        <div class="row">
+          <label for="bar-len">Scale bar length</label>
+          <div class="inline">
+            <input id="bar-len" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 200">
+            <select id="bar-unit" aria-label="Unit of the scale bar"><option value="nm">nm</option><option value="um">µm</option></select>
+          </div>
+        </div>
+        <div class="row">
+          <label for="bar-px">measured over</label>
+          <div class="inline"><input id="bar-px" type="number" min="0" step="any" placeholder="pixels"><span class="unit">px</span></div>
+        </div>
+        <div class="btns">
+          <button id="measure-bar" class="ghost" type="button">Measure the bar on the image</button>
+          <button id="clear-scale" class="ghost" type="button">Use pixels</button>
+        </div>
+        <p id="scale-state" class="scale-state"></p>
+        <label class="check"><input type="checkbox" id="scale-all"> Use this scale for every image in the list</label>
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="s3">
+      <h2 id="s3"><span class="num">3</span>Settings</h2>
+      <fieldset>
+        <legend>Models</legend>
+        <label class="radio"><input type="radio" name="folds" value="all" checked> Ensemble of five <span class="hint">recommended for new images; about 5× slower</span></label>
+        <label class="radio"><input type="radio" name="folds" value="0"> Single model <span class="hint">a quick first look</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Setting</legend>
+        <label class="radio"><input type="radio" name="config" value="metrics" checked> Measurement setting <span class="hint">used for the measurement study of the paper</span></label>
+        <label class="radio"><input type="radio" name="config" value="benchmark"> Benchmark setting <span class="hint">used for the detection scores of the paper</span></label>
+      </fieldset>
+      <label class="check"><input type="checkbox" id="merge" checked> Join fragments of the same column <span class="hint">recommended: brings counts and widths closer to manual outlines; off for the detection scores of the paper</span></label>
+      <button id="run" class="primary" type="button" disabled>Analyze image</button>
+      <div id="progress" class="progress" hidden>
+        <div class="bar"><span></span></div>
+        <p class="ptext"></p>
+      </div>
+    </section>
+  </aside>
+
+  <section class="stage-wrap" aria-label="Micrograph viewer">
+    <div class="stage-tools">
+      <label>Overlay <input type="range" id="opacity" min="0" max="100" value="45" aria-label="Overlay opacity"></label>
+      <label class="check"><input type="checkbox" id="outlines" checked> Outlines</label>
+      <label class="check"><input type="checkbox" id="show-bar" checked> Scale bar</label>
+      <button id="fit" class="ghost small" type="button">Fit</button>
+      <span id="stage-hint" class="stage-hint">Scroll to zoom, drag to pan, hover a column to measure it</span>
+    </div>
+    <div class="stage" id="stage">
+      <canvas id="canvas" tabindex="0" aria-label="Micrograph with segmented columns"></canvas>
+      <div class="stage-empty" id="stage-empty">
+        <p>Your micrograph appears here.</p>
+        <p class="muted">Each nanotwinned column the tool finds is filled in its own color. Hover one to see its width.</p>
+      </div>
+      <div class="tip" id="tip" hidden></div>
+    </div>
+
+    <section class="results" id="results" hidden aria-label="Measurements">
+      <div class="results-head">
+        <h2 id="res-title">Measurements</h2>
+        <div class="downloads" id="downloads"></div>
+      </div>
+      <div class="ledger" id="ledger"></div>
+      <div class="split">
+        <figure class="hist">
+          <figcaption>Column widths</figcaption>
+          <svg id="hist" viewBox="0 0 420 200" role="img" aria-label="Histogram of column widths"></svg>
+        </figure>
+        <div class="table-wrap">
+          <table id="cols" class="cols">
+            <thead><tr>
+              <th data-k="id" scope="col">#</th>
+              <th data-k="width" scope="col">Width</th>
+              <th data-k="length" scope="col">Length</th>
+              <th data-k="orientation_deg" scope="col">Direction</th>
+              <th data-k="confidence" scope="col">Confidence</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="batch" class="batch" hidden>
+        <h3>All analyzed images</h3>
+        <div class="table-wrap"><table class="cols" id="batch-table"><thead></thead><tbody></tbody></table></div>
+        <button id="batch-csv" class="ghost" type="button">Download summary of all images (CSV)</button>
+      </div>
+    </section>
+  </section>
+</main>
+
+<!-- ================================================================ SAMPLES -->
+<main id="tab-samples" role="tabpanel" aria-labelledby="t-samples" class="panel prose-panel" hidden>
+  <div class="intro">
+    <h2>Sample results</h2>
+    <p>These six micrographs ship with the package, and their results were computed in advance with the five-model ensemble (benchmark setting), exactly as in Section 6 of the tutorial. Widths are given in nanometers where the micrograph carries a scale bar. With the engine running, open any of them in the analyzer to explore it column by column.</p>
+  </div>
+  <div id="sample-grid" class="sample-grid"></div>
+</main>
+
+<!-- ================================================================ REPRODUCE -->
+<main id="tab-reproduce" role="tabpanel" aria-labelledby="t-reproduce" class="panel prose-panel" hidden>
+  <div class="intro">
+    <h2>Reproduce the paper</h2>
+    <p>Both runs use only the 24 in-house micrographs in this package, and every image is analyzed by the model that never saw it during training. The 32 literature micrographs of the benchmark cannot be redistributed, so the detection scores here are not expected to equal Table 3 of the paper; they confirm that the released models and code reproduce the protocol. Each run takes about 10 to 20 minutes on a laptop CPU.</p>
+  </div>
+  <div class="repro">
+    <article class="repro-card">
+      <h3>Measurements, manual versus automated</h3>
+      <p>Counts, widths in nanometers and area fractions of the nanotwinned columns for each specimen group, from the manual outlines and from the tool (Table 2 and Supplementary Table S4 of the paper; script <code>measure_inhouse.py</code>).</p>
+      <button class="primary needs-engine" data-script="measure" type="button">Run the measurement study</button>
+      <div class="repro-out" id="out-measure"></div>
+    </article>
+    <article class="repro-card">
+      <h3>Held-out detection scores</h3>
+      <p>Precision, recall and F1 of the column detections against the manual outlines, fold by fold (tutorial Section 8; script <code>reproduce_inhouse.py</code>). On the CPU the detection counts should match the expected values exactly.</p>
+      <button class="primary needs-engine" data-script="reproduce" type="button">Run the held-out evaluation</button>
+      <div class="repro-out" id="out-reproduce"></div>
+    </article>
+  </div>
+</main>
+
+<!-- ================================================================ GUIDE -->
+<main id="tab-guide" role="tabpanel" aria-labelledby="t-guide" class="panel prose-panel" hidden>
+  <article class="guide">
+    <h2>What the tool measures</h2>
+    <div class="explain">
+      <svg viewBox="0 0 360 230" class="schematic" role="img" aria-label="Schematic of a nanotwinned column: the tool measures the column width, not the spacing of the nanotwins inside it">
+        <rect x="0" y="0" width="360" height="230" class="sch-bg"/>
+        <path d="M70 10 L150 10 L156 220 L64 220 Z" class="sch-col"/>
+        <path d="M168 10 L222 10 L230 220 L160 220 Z" class="sch-col2"/>
+        <g class="sch-twins" id="sch-twins"></g>
+        <path d="M70 10 L150 10 L156 220 L64 220 Z" class="sch-outline"/>
+        <line x1="66" x2="153" y1="120" y2="120" class="sch-cal"/>
+        <line x1="66" x2="66" y1="112" y2="128" class="sch-cal"/><line x1="153" x2="153" y1="112" y2="128" class="sch-cal"/>
+        <text x="110" y="108" class="sch-lab" text-anchor="middle">column width</text>
+        <text x="110" y="145" class="sch-sub" text-anchor="middle">measured</text>
+        <line x1="250" x2="214" y1="58" y2="58" class="sch-ptr"/>
+        <text x="256" y="54" class="sch-lab">nanotwins</text>
+        <text x="256" y="70" class="sch-sub">a few nm apart,</text>
+        <text x="256" y="85" class="sch-sub">not measured</text>
+      </svg>
+      <div>
+        <p>In cross sections of sputtered or electrodeposited films, the twins grow inside columnar grains. Each column holds a stack of thin twins, which show up as fine stripes across it. The tool finds and outlines the <strong>nanotwinned columns</strong>, the elongated bands that contain the twins, and measures them.</p>
+        <p>It does <strong>not</strong> resolve the individual nanotwins inside a column, so it does not report twin thickness or twin-boundary spacing. Where the twins are thick enough to appear as separate bands, as in some focused ion beam (FIB) cross sections, the tool still outlines the column that contains them, not each band.</p>
+      </div>
+    </div>
+
+    <h2>Which numbers to trust</h2>
+    <p>The paper compared the tool with manual outlines on 56 micrographs (Sections 3.3 and 3.6). The notes in the analyzer repeat this summary next to each number.</p>
+    <table class="trust">
+      <thead><tr><th scope="col">Output</th><th scope="col">How it compares with manual outlines</th><th scope="col">Use it for</th></tr></thead>
+      <tbody>
+        <tr><td>Nanotwinned area fraction</td><td><span class="tag ok">Reliable</span> Correlation 0.92; reads about 14% high on average.</td><td>Ranking and comparing specimens; absolute values after a spot check.</td></tr>
+        <tr><td>Column direction</td><td><span class="tag ok">Reliable</span> Within 1.7° of manual on average.</td><td>Growth direction, texture of the columns.</td></tr>
+        <tr><td>Column width</td><td><span class="tag bias">Use with caution</span> Correlation 0.79; reads 19% low on average (13% at the median of all columns), mostly for wide columns, which are split.</td><td>Comparing specimens; width distributions, preferably with <em>Join fragments</em>.</td></tr>
+        <tr><td>Column count, density and spacing</td><td><span class="tag warn">Indicative</span> About 1.9× as many columns as outlined on the benchmark (1.4× with fragments joined): wide columns are split and regions that were not outlined are also marked; 17% of the outlined columns are missed.</td><td>Qualitative trends; always check the overlay. <em>Join fragments</em>, on by default, reduces the splitting.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Setting the scale</h2>
+    <p>Without a scale, lengths are reported in pixels. When you add a micrograph, the tool looks for a bright scale bar along the bottom (or right) edge and measures its length in pixels. Type the length printed on the bar and the widths switch to nanometers. If the bar is not found, use <em>Measure the bar on the image</em> and click its two ends, or type the pixel count yourself. Measure each magnification separately.</p>
+
+    <h2>Getting good results</h2>
+    <ul class="plain">
+      <li>The models were trained on bright-field, dark-field and HAADF STEM or TEM cross sections of sputtered Inconel 725, Ni–Cr, CuNi and CuNi(Al) films, and on TEM, FIB and SEM cross sections of nanotwinned Cu and Ag films. Similar images work best.</li>
+      <li>Columns about 40 to 160 pixels wide are detected best (Section 3.2 of the paper): narrower columns tend to be missed and wider ones split into pieces. If the columns of a micrograph are wider than about 150 pixels, reduce the image in size before the analysis and set the scale on the reduced image.</li>
+      <li>Always look at the overlay. Stacking faults, slip bands and elongated precipitates can look like twinned columns; the tool reports twin-like lamellar features, and diffraction or high-resolution imaging is needed to confirm twinning.</li>
+      <li>The ensemble of five models is more stable than a single model on new images.</li>
+    </ul>
+
+    <h2>Where results are saved</h2>
+    <p>Every analysis is also written to the folder <code>outputs/gui</code> in the package: the overlay image, one CSV row per column and a JSON file with all measurements and settings. These are the same files the command-line tool <code>twindetect.py</code> writes.</p>
+
+    <h2>Command-line equivalent</h2>
+    <pre><code>python twindetect.py my_image.tif --out outputs/mine --config metrics --px_per_nm 2.44</code></pre>
+
+    <h2>Citation</h2>
+    <p>If you use the tool, please cite the article (see <code>CITATION.cff</code>). Code under the MIT license; micrographs, annotations and model weights under CC-BY-4.0.</p>
+  </article>
+</main>
+
+<script src="gui/demo_data.js"></script>
+<script src="gui/app.js"></script>
+</body>
+</html>

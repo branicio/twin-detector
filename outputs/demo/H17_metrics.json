@@ -1,0 +1,33 @@
+{
+  "n": 5,
+  "area_fraction": 0.09796619415283203,
+  "mean_thickness": 67.62710849719996,
+  "median_thickness": 69.91519518810716,
+  "mean_spacing": 54.21228094010438,
+  "orientation": 1.4837283454017112,
+  "thicknesses": [
+    82.60220655625324,
+    87.83246696656103,
+    56.141330267520694,
+    69.91519518810716,
+    41.64434350755771
+  ],
+  "orientation_deg": 85.01137213544689,
+  "file": "sample_images/H17.jpg",
+  "width": 1024,
+  "height": 1024,
+  "n_twins": 5,
+  "mean_confidence": 0.521135687828064,
+  "px_per_nm": 0.0,
+  "n_models": 5,
+  "config": {
+    "seed_thr": 0.65,
+    "region_thr": 0.5,
+    "boundary_topo": 0.0,
+    "min_area": 800,
+    "oriented": true
+  },
+  "merge": false,
+  "seconds_model": 9.76,
+  "seconds_total": 9.99
+}

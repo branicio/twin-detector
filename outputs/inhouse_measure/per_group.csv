@@ -1,0 +1,13 @@
+group,source,images,unit,columns,columns_per_image,density_per_um2,area_fraction_mean,area_fraction_sd,width_median,width_q25,width_q75,width_mean,spacing_median
+"Inconel 725, as sputtered",manual,6,nm,74,12.3333,32.9793,0.3852,0.1853,26.8499,18.6538,45.0062,33.8077,42.5277
+"Inconel 725, as sputtered",automated,6,nm,135,22.5,60.165,0.4108,0.1767,25.7906,17.8729,39.1538,31.2636,16.1468
+"Inconel 725, as sputtered",automated+merge,6,nm,90,15.0,40.11,0.4108,0.1767,28.2675,19.4069,47.3544,35.8675,27.5152
+"Inconel 725, heat treated",manual,4,nm,33,8.25,15.4474,0.3307,0.1632,54.4393,43.6199,69.701,59.4744,57.6085
+"Inconel 725, heat treated",automated,4,nm,44,11.0,20.5965,0.4,0.2368,39.0726,30.013,63.4166,54.7316,34.809
+"Inconel 725, heat treated",automated+merge,4,nm,35,8.75,16.3836,0.4,0.2368,49.3469,32.0929,71.9537,61.6582,42.5688
+CuNi(Al) films,manual,5,nm,41,8.2,16.7236,0.409,0.1456,51.3535,38.8133,69.1082,63.1032,64.4682
+CuNi(Al) films,automated,5,nm,128,25.6,52.2102,0.4704,0.095,23.8344,15.8652,44.7417,38.3702,19.7498
+CuNi(Al) films,automated+merge,5,nm,85,17.0,34.6709,0.4704,0.095,32.1758,18.4001,59.4166,45.6885,29.0765
+"Sputtered Ni-23.8 at.% Cr film (no scale bar, in pixels)",manual,9,px,52,5.7778,,0.2595,0.1755,129.3565,106.2853,213.079,170.351,260.7004
+"Sputtered Ni-23.8 at.% Cr film (no scale bar, in pixels)",automated,9,px,233,25.8889,,0.317,0.1603,77.7864,56.0927,122.8426,101.805,56.5747
+"Sputtered Ni-23.8 at.% Cr film (no scale bar, in pixels)",automated+merge,9,px,150,16.6667,,0.317,0.1603,97.8424,62.4692,151.052,117.6106,130.46

@@ -1,0 +1,31 @@
+# Python dependencies of the twin-detector package.
+#
+# Two sets of versions are listed; pip selects one automatically from the Python
+# version in use (the "; python_version" markers), so the same command works on
+# every supported Python:
+#
+#   Python 3.9 to 3.12   the exact versions that produced the results in the tutorial
+#                        (tested 3 Sep 2026 on macOS with Python 3.9). These are the
+#                        pins for reproducibility.
+#   Python 3.13 and 3.14 the pinned torch 2.2.2 and numpy 1.26.4 ship no wheels for
+#                        these interpreters, so current releases are used instead
+#                        (tested 5 Sep 2026 with Python 3.14 on Linux). Results agree
+#                        with the tutorial to the tolerance stated in Section 9.1.
+#
+# Python 3.9 to 3.12: exact versions
+numpy==1.26.4;                    python_version < "3.13"
+scipy==1.13.1;                    python_version < "3.13"
+scikit-image==0.24.0;             python_version < "3.13"
+torch==2.2.2;                     python_version < "3.13"
+torchvision==0.17.2;              python_version < "3.13"
+# Python 3.13 and 3.14: current releases (torch 2.9 was the first with 3.14 wheels)
+numpy>=2.3;                       python_version >= "3.13"
+scipy>=1.16;                      python_version >= "3.13"
+scikit-image>=0.25;               python_version >= "3.13"
+torch>=2.9;                       python_version >= "3.13"
+torchvision>=0.24;                python_version >= "3.13"
+# Common to all Python versions
+opencv-python-headless==4.11.0.86
+pycocotools==2.0.11
+timm==1.0.29
+segmentation-models-pytorch==0.5.0

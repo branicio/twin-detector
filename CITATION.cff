@@ -1,0 +1,58 @@
+cff-version: 1.2.0
+message: "If you use this software, the annotations, or the model weights, please cite both the software and the paper below."
+title: "twin-detector: boundary-aware deep learning tool for on-demand quantification of nanotwinned microstructures in electron micrographs"
+version: 1.0.0
+date-released: 2026-12-14
+license: MIT
+license-url: "https://opensource.org/licenses/MIT"
+repository-code: "https://github.com/branicio/twin-detector"
+doi: "10.5281/zenodo.25218113"
+authors:
+  - family-names: Yazdani
+    given-names: M. H.
+    affiliation: "University of Southern California"
+  - family-names: Maldonado Otero
+    given-names: A. J.
+    affiliation: "University of Southern California"
+  - family-names: Erazo
+    given-names: K.
+    affiliation: "University of Southern California"
+  - family-names: Liu
+    given-names: Y.
+    affiliation: "University of California, Irvine"
+  - family-names: Quintana
+    given-names: D. D.
+    affiliation: "University of Southern California"
+  - family-names: Hodge
+    given-names: A. M.
+    affiliation: "University of Southern California"
+  - family-names: Rupert
+    given-names: T. J.
+    affiliation: "Johns Hopkins University"
+  - family-names: Branicio
+    given-names: P. S.
+    affiliation: "University of Southern California"
+preferred-citation:
+  type: article
+  title: "On-Demand Quantification of Nanotwinned Microstructures in Electron Micrographs: A Boundary-Aware Deep Learning Tool for Ni-Based Superalloys and Beyond"
+  year: 2026
+  journal: "Materials Characterization"
+  start: 117547
+  doi: "10.1016/j.matchar.2026.117547"
+  authors:
+    - family-names: Yazdani
+      given-names: M. H.
+    - family-names: Maldonado Otero
+      given-names: A. J.
+    - family-names: Erazo
+      given-names: K.
+    - family-names: Liu
+      given-names: Y.
+    - family-names: Quintana
+      given-names: D. D.
+    - family-names: Hodge
+      given-names: A. M.
+    - family-names: Rupert
+      given-names: T. J.
+    - family-names: Branicio
+      given-names: P. S.

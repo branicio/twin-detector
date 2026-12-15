@@ -1,0 +1,13 @@
+# Model weights are distributed as release assets, not committed to git.
+models/*.pt
+
+# Results written by the graphical interface
+outputs/gui/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# OS
+.DS_Store
